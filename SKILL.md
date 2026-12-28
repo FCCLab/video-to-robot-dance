@@ -5,8 +5,9 @@ description: Turn a dance video (TikTok, YouTube, phone clip) into a dance of th
 
 # Dance video -> robot dance
 
-All tools are in `scripts/` beside this file (run from there). Outputs go to `scripts/out/` (not in git). Setup: README.md.
-Steps 1-7 need only the CPU. Skeletons and retargeting may need two Python environments (rtmlib / GMR).
+All tools are in `scripts/` beside this file (run from there). Outputs go to `scripts/out/` (not in git). `python` below = `../.venv/bin/python`.
+First time: if `.venv/` or `third_party/` is missing in this folder, run `./setup.sh` (some minutes, about 5 GB). Steps 1-7 need only the CPU.
+This skill needs no other repository. Three finished dances (hai_doa_hoa_mua_xuan, van_su_nhu_y, gieo_que) are in `out/` after the setup, already analysed and trained: for these, do not analyse or train again, go to step 8.
 Example of finished work: `references/hai_doa_hoa_mua_xuan/` (analysis .md + plan .yaml); the plans build on each other: v22 -> v28 (arms) -> v29 (wrists) -> v30 (head).
 Dances with steps: `references/van_su_nhu_y/`, `references/gieo_que/` (`work/` = scripts written for that dance only).
 
@@ -88,12 +89,13 @@ Dances with steps: `references/van_su_nhu_y/`, `references/gieo_que/` (`work/` =
    - `python dance_sim.py DANCE --trials 20`, again with `--push 0.5`, then `--video`. Any fall without a push = not ready for the robot.
    - A dance with steps learns to keep its feet on the floor unless the foot is rewarded: `train/foot_rewards.py`.
 
-9. **Real robot** (`scripts/robot/`, only after the user's yes; the user starts every dance, never you):
-   - The robot code uses the build image and SDK of NVIDIA's GR00T-WholeBodyControl deployment: see `scripts/robot/dance.sh` and `scripts/robot/build.sh`.
-   - `prepare_dance.py DANCE` on the workstation writes `scripts/robot/dances/DANCE/`. Copy it to the robot, then `dance.sh start` there: it loads the dances and waits, it moves nothing.
-   - `sonic_switch.cpp` decides who moves the robot. When a dance ends, fails or the robot tilts, Unitree's controller takes it back.
-   - `dance_music.py` plays `song.wav` in time with the moves and keeps the mic off until the dance is over. It expects a speaker and a mic service with a small HTTP API.
-   - `read_run.py` reads the recording of a run: joint error, lean, torque.
+9. **Real robot** (`robot/`, only after the user's yes; the user starts every dance, never you):
+   - `python robot/prepare_dance.py DANCE` writes `robot/dances/DANCE/`. A file `song.*` in `out/DANCE/` becomes the song; second 0 of the song = first moment of the dance.
+   - `robot/test/test_in_sim.sh --dance DANCE --seconds N` runs the robot's own programs against a simulated G1 in a container without network (N = dance + 18 s). It must say `RESULT GOOD`. Also once with `--freeze`: the dance program hangs and the robot must go back to Unitree.
+   - The user copies `robot/` to the robot: `dance.sh build`, `dance.sh start` (standby, moves nothing), `dance.sh dance DANCE` (moves), `dance.sh give` (stop).
+   - `sonic_switch.cpp` decides who moves the robot. When a dance ends or goes silent, Unitree's walk takes the robot back; when the robot falls or L2 + B is pressed, damping.
+   - `dance_start.cpp` plays the song on the G1's speaker. If it is early or late in a filmed dance, change `SONG_LATE_S`.
+   - `read_run.py` reads the recording of a run (`robot/runs/`): joint error, lean, torque.
 
 10. **Videos for people**: `real_demo.py` finds the start of the song in a phone video by matching it with the robot's recording and makes the four pictures. Then:
    - TikTok, moving camera with a plan by meaning: `camera_moves.py --hdr SECOND --plan ...` (example: `..._v30_khong_hoa.yaml`).

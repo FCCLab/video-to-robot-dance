@@ -9,4 +9,5 @@ imageio
 imageio-ffmpeg
 pillow
 rtmlib
+librosa
 # and GMR (motion retargeting), from its checkout: pip install -e GMR   https://github.com/YanjieZe/GMR

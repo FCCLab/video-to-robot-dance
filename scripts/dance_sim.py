@@ -1,6 +1,6 @@
 """Run a Unitree G1 whole-body dance policy in MuJoCo (CPU, no robot, no DDS).
 
-Same order as Unitree's deploy code (unitree_rl_lab/deploy/robots/g1_29dof). Set UNITREE_RL_LAB and G1_MODEL_XML first, see README.
+Same order as Unitree's deploy code (unitree_rl_lab/deploy/robots/g1_29dof). Both the lab and the robot model come from ../setup.sh.
 stand with the velocity policy -> dance policy -> velocity policy again.
 
   python dance_sim.py gangnam_style --video            # one nominal run + video
@@ -19,8 +19,9 @@ import numpy as np
 import onnxruntime as ort
 import yaml
 
-DEPLOY = Path(os.environ["UNITREE_RL_LAB"]) / "deploy/robots/g1_29dof"
-MODEL_XML = Path(os.environ["G1_MODEL_XML"])  # g1_29dof_rev_1_0.xml
+THIRD_PARTY = Path(__file__).resolve().parents[1] / "third_party"
+DEPLOY = Path(os.environ.get("UNITREE_RL_LAB") or THIRD_PARTY / "unitree_rl_lab") / "deploy/robots/g1_29dof"
+MODEL_XML = Path(os.environ.get("G1_MODEL_XML") or THIRD_PARTY / "RoboJuDo/assets/robots/g1/g1_29dof_rev_1_0.xml")
 PHYSICS_DT = 0.002
 FALL_TILT_RAD = 1.0  # same limit as the deploy code (bad_orientation)
 FALL_HEIGHT_M = 0.45

@@ -1,27 +1,35 @@
 #!/bin/bash
-# The trained dances on the G1. Run ON THE ROBOT. Dances are started and stopped on the console: tab Dance.
-# A new dance: prepare_dance.py on the workstation, then ./dance.sh start here.
+# The trained dances on the G1. Copy this folder to the robot and run it THERE. Needs only Docker.
+# A new dance: prepare_dance.py on the workstation, copy dances/<dance>, then ./dance.sh start again.
 #
-#   ./dance.sh build    compile (robot untouched, no network)
-#   ./dance.sh start    load it beside Unitree's controller (standby: it moves nothing)
-#   ./dance.sh give     Unitree takes the robot back
-#   ./dance.sh stop     Unitree takes the robot back, then it ends
+#   ./dance.sh build         make the programs (needs internet, robot untouched)
+#   ./dance.sh start         load the dances beside Unitree's controller (standby: moves nothing)
+#   ./dance.sh list          the dances that are there
+#   ./dance.sh dance NAME    THE ROBOT MOVES: it dances once, with its song, then Unitree takes it back.
+#                            First stand it up in Unitree's walk (FSM 500 or 501), safety line on, space around it.
+#   ./dance.sh give          stop the dance: Unitree takes the robot back. L2 + B on the remote = damping
+#   ./dance.sh stop          the same, then the dance programs end
 #   ./dance.sh status | logs
+#
+# G1_DDS_INTERFACE = network card to the robot's motors (see: ip addr, the one with 192.168.123.x), default eth0
+# SONG_LATE_S      = seconds from sending the song to hearing it, default 0.30; larger = the song starts earlier
 set -euo pipefail
 cd "$(dirname "$0")"
-NAME=g1-controller-dance
-APP=${DANCE_APP:-$HOME/.g1-controller-dance}
+NAME=robot-dance
+inside() { docker exec $NAME "$@"; }
 case "${1:-}" in
-  build)
-    mkdir -p "$APP"
-    docker run --rm --network none --cpus "${CPUS:-2}" --cpu-shares 256 --user "$(id -u):$(id -g)" \
-      -v "${SONIC_APP:-$HOME/.g1-controller-sonic/app}:/sonic:ro" -v "$PWD:/src:ro" -v "$PWD:/switch:ro" \
-      -v "$APP:/out" --entrypoint bash "${IMAGE:-g1-deploy-dev:latest}" /src/build.sh
+  build) docker compose build ;;
+  start)
+    others=$(docker ps --format '{{.Names}}' | grep -E 'g1-controller-(dance|sonic|walk506)' || true)
+    [ -z "$others" ] || { echo "Another program that can move the robot is running, stop it first:" $others; exit 1; }
+    mkdir -p dances runs
+    docker compose up -d --force-recreate
     ;;
-  start) mkdir -p "$HOME/.g1-controller-dance-runs"; docker compose --profile robot up -d --force-recreate ;;
-  give) docker exec $NAME sh -c 'echo give > /tmp/switch' ;;
-  stop) docker compose --profile robot stop ;;
-  status) docker ps -a --filter "name=^$NAME$" --format '{{.Names}} {{.Status}}'; docker exec $NAME cat /tmp/sonic_state ;;
+  list) ls dances ;;
+  dance) docker exec -e SONG_LATE_S="${SONG_LATE_S:-}" $NAME sh -c 'exec /app/bin/dance_start "$DANCE_INTERFACE" "$1"' sh "${2:?which dance? see ./dance.sh list}" ;;
+  give) inside sh -c 'echo give > /tmp/switch' ;;
+  stop) docker compose stop ;;
+  status) docker ps -a --filter "name=^$NAME$" --format '{{.Names}} {{.Status}}'; echo "in charge: $(inside cat /tmp/sonic_state)" ;;
   logs) docker logs --tail "${2:-60}" $NAME ;;
-  *) sed -n '2,10p' "$0" ;;
+  *) sed -n '2,18p' "$0" ;;
 esac
