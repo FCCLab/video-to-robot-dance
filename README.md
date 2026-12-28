@@ -136,6 +136,5 @@ This moves a real robot of about 35 kg.
 
 ## Credits
 
-- Choreography and song of the example: "Nụ Cười Xuân (Đại Mèo Remix)" by Hương Ly & YuniBoo, [original video](https://www.tiktok.com/@nguyenhuongly.official/video/7449582768335408402). The rights stay with them. The picture at the top shows the dancers: **get their permission before this repository is made public.** No song and no video is included.
-- Built on GMR, Isaac Lab, Unitree RL Lab, MuJoCo and RTMLib.
+- Choreography and song of the example: "Nụ Cười Xuân (Đại Mèo Remix)" by Hương Ly & YuniBoo, [original video](https://www.tiktok.com/@nguyenhuongly.official/video/7449582768335408402). The rights stay with them.- Built on GMR, Isaac Lab, Unitree RL Lab, MuJoCo and RTMLib.
 - FCC Lab, Future Communications R&D Programme (FCP), Singapore University of Technology and Design (SUTD).
