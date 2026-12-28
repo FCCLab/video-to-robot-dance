@@ -1,10 +1,11 @@
 # Video to Robot Dance
 
+<p align="center">
+  <img src="assets/demo.gif" width="800" alt="Dancer, skeleton, simulation and the real robot, side by side"><br>
+  <em>Left to right: the dancer, the skeleton, the dance in simulation, the real robot. The dance is "Hái đóa hoa mùa xuân".</em>
+</p>
+
 Turn a dance video into a dance of a humanoid robot: from a phone or TikTok clip to a real **Unitree G1** (29 joints) dancing it, in time with the song.
-
-![Dancer, skeleton, simulation and the real robot, side by side](assets/demo.gif)
-
-*Left to right: the dancer, her skeleton, the dance in simulation, the real robot. The dance is "Hái đóa hoa mùa xuân".*
 
 This repository is also a **skill for Claude Code**: with it, an AI agent can do the whole job step by step. See [SKILL.md](SKILL.md).
 
