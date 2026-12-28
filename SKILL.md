@@ -7,7 +7,7 @@ description: Turn a dance video (TikTok, YouTube, phone clip) into a dance of th
 
 All tools are in `scripts/` beside this file (run from there). Outputs go to `scripts/out/` (not in git). `python` below = `../.venv/bin/python`.
 First time: if `.venv/` or `third_party/` is missing in this folder, run `./setup.sh` (some minutes, about 5 GB). Steps 1-7 need only the CPU.
-This skill needs no other repository. Three finished dances (hai_doa_hoa_mua_xuan, van_su_nhu_y, gieo_que) are in `out/` after the setup, already analysed and trained: for these, do not analyse or train again, go to step 8.
+This skill needs no other repository. Three finished dances (hai_doa_hoa_mua_xuan, van_su_nhu_y, gieo_que) are in `out/` after the setup, already analysed and trained: for these, do not analyse or train again; test with `dance_sim.py`, then step 9.
 Example of finished work: `references/hai_doa_hoa_mua_xuan/` (analysis .md + plan .yaml); the plans build on each other: v22 -> v28 (arms) -> v29 (wrists) -> v30 (head).
 Dances with steps: `references/van_su_nhu_y/`, `references/gieo_que/` (`work/` = scripts written for that dance only).
 
