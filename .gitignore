@@ -1,0 +1,10 @@
+__pycache__/
+scripts/out/
+# songs, videos and trained dances stay on your machine
+scripts/robot/dances/
+*.mp4
+*.mov
+*.MOV
+*.wav
+# the finished videos are kept
+!assets/videos/*.mp4

@@ -1,0 +1,551 @@
+# Arm plan of gieo_que_ao_den, version 10. Made for whole_body_steps.py; how it is read: arms_stage.py.
+# One arm = [place, fingers, palm, elbow] or {upper, fore, fingers, palm}; every triple is [forward, outward, up],
+# places in m from the middle of the shoulders, upper and fore are the directions of upper arm and forearm.
+# keep = as in the base motion. held = a real hold since the key before.
+flow: 0.03           # s, how soft the hands go through the keys
+follow: 1.0          # between the keys the arms take the dancer's own directions (follow.py); 0 = only the keys
+follow_hands: 0.6    # the same for the direction of the fingers
+rest: [55.88, 1.1]   # from here the arms go straight to rest, in 1.1 s
+dancer_until: 56.13  # the picture of the dancer stops here (the last foot is down)
+
+poses:
+  # step 2
+  chin:             # hands shaken under the chin
+    follow: 0.5
+    both: [[0.2, 0.05, -0.1], [0.3, -0.12, 0.95], [-0.1, -1, 0], [0.07, 0.15, -0.185]]
+  thrown_open:      # wide, elbows bent, palms to the audience
+    left: {upper: [0.18, 0.53, -0.82], fore: [0.5, 0.82, 0.25], fingers: [0.2, 0.75, 0.6], palm: [1, -0.1, -0.25]}
+    right: {upper: [0.18, 0.53, -0.82], fore: [0.5, 0.82, 0.25], fingers: [0.25, 0.35, 0.9], palm: [0.93, 0.18, -0.33]}
+  palms_down:
+    left: {upper: [0.2, 0.42, -0.89], fore: [0.7, 0.72, -0.05], fingers: [0.7, 0.65, -0.25], palm: [-0.2, -0.15, -1]}
+    right: {upper: [0.2, 0.42, -0.89], fore: [0.7, 0.72, -0.05], fingers: [0.7, 0.68, 0.1], palm: [0, -0.1, -1]}
+  wrists_lead:      # elbows out, the wrists go first, the hands hang
+    left: {upper: [0.34, 0.22, -0.91], fore: [0.8, 0.48, -0.32], fingers: [0.3, 0, -0.95], palm: [-0.9, -0.25, -0.35]}
+    right: {upper: [0.1, 0.66, -0.74], fore: [0.67, 0.2, -0.71], fingers: [0.5, 0.1, -0.86], palm: [-0.85, -0.2, -0.5]}
+  wrists_in:
+    left: {upper: [0.4, 0.1, -0.91], fore: [0.88, 0.38, -0.28], fingers: [0.8, -0.2, -0.56], palm: [-0.5, -0.6, -0.6]}
+    right: {upper: [0.12, 0.72, -0.68], fore: [0.57, -0.29, -0.77], fingers: [0.8, -0.07, -0.6], palm: [-0.45, -0.8, -0.4]}
+  low:
+    left: {upper: [0.35, 0.2, -0.91], fore: [0.56, 0.02, -0.83], fingers: [0.65, 0.05, -0.76], palm: [0.3, -0.95, 0.2]}
+    right: {upper: [0.08, 0.47, -0.88], fore: [0.4, -0.05, -0.91], fingers: [0.7, 0, -0.7], palm: [-0.2, -0.95, -0.2]}
+
+  # steps 3 and 7: the hand stands up with its back to the audience, then it is thrown open down and out, palm up
+  right_up:
+    follow: {left: 0.6, right: 1}
+    right: {upper: [0.63, 0.18, -0.76], fore: [0.83, 0.5, 0.25], fingers: [0.35, 0.1, 0.93], palm: [-0.93, 0, 0.35]}
+    left: [[0.2, -0.045, -0.19], [0.6, -0.75, -0.28], [-0.65, -0.3, -0.7], [0.125, 0.115, -0.135]]
+  right_offer:
+    follow: {left: 0.6, right: 1}
+    right: {upper: [0.6, 0.42, -0.66], fore: [0.72, 0.52, -0.45], fingers: [0.55, 0.62, -0.5], palm: [0.5, 0.1, 0.85]}
+    left: [[0.2, -0.065, -0.19], [0.65, -0.65, -0.35], [-0.6, -0.2, -0.75], [0.13, 0.1, -0.13]]
+  right_back:       # the hand folds and comes home low
+    follow: 0.8
+    right: [[0.185, 0.155, -0.26], [0.85, -0.3, -0.4], [-0.35, -0.9, -0.1], [0.05, 0.235, -0.155]]
+    left: [[0.2, -0.055, -0.205], [0.75, -0.5, -0.4], [-0.55, -0.2, -0.8], [0.12, 0.105, -0.14]]
+  left_chest:
+    follow: {left: 0.9, right: 0.6}
+    right: [[0.15, 0.105, -0.235], [0.4, -0.75, -0.5], [-0.85, -0.1, -0.5], [0.03, 0.24, -0.15]]
+    left: [[0.24, 0.0, -0.07], [0.45, -0.88, -0.05], [-0.65, -0.35, -0.7], [0.1, 0.07, -0.135]]
+  left_up:
+    follow: {left: 0.9, right: 0.6}
+    right: [[0.155, 0.095, -0.205], [0.4, -0.88, -0.25], [-0.85, -0.25, -0.45], [0.04, 0.235, -0.145]]
+    left: [[0.25, 0.08, -0.11], [0.2, 0.05, 0.98], [-0.97, 0.05, 0.2], [0.1, 0.075, -0.135]]
+  left_offer:
+    follow: {left: 0.9, right: 0.6}
+    right: [[0.155, 0.095, -0.205], [0.5, -0.82, -0.15], [-0.8, -0.4, -0.5], [0.04, 0.23, -0.15]]
+    left: [[0.245, 0.165, -0.245], [0.75, 0.4, -0.5], [0.5, -0.05, 0.85], [0.1, 0.12, -0.155]]
+
+  left_back:
+    follow: 0.8
+    right: [[0.16, 0.14, -0.24], [0.6, -0.7, -0.4], [-0.7, -0.3, -0.65], [0.03, 0.235, -0.16]]
+    left: [[0.19, 0.11, -0.305], [0.8, -0.35, -0.48], [-0.3, -0.9, 0.1], [0.07, 0.145, -0.175]]
+
+  # steps 4 and 6: praying hands stand up on the beat and turn down together between the beats
+  pray_right:
+    follow: 0.25
+    right: [[0.2, 0.2, -0.13], [0.5, 0.2, 0.84], [0.1, -0.97, 0.17], [0.03, 0.23, -0.155]]
+    left: [[0.255, -0.135, -0.11], [0.5, -0.2, 0.84], [-0.1, -0.97, -0.17], [0.165, 0.05, -0.09]]
+  pray_right_tips:  # between up and down the hands point to the front, palms on each other
+    follow: 0.25
+    right: [[0.207, 0.198, -0.155], [0.93, 0.33, 0.15], [0.32, -0.95, 0], [0.03, 0.23, -0.158]]
+    left: [[0.258, -0.135, -0.13], [0.93, -0.36, 0.15], [-0.35, -0.93, 0.05], [0.165, 0.047, -0.095]]
+  pray_up_tips:
+    follow: 0.25
+    right: [[0.22, 0.145, -0.14], [0.95, 0.2, 0.2], [0.2, -0.97, 0], [0.075, 0.235, -0.135]]
+    left: [[0.25, -0.07, -0.125], [0.95, -0.2, 0.2], [-0.2, -0.97, 0], [0.16, 0.1, -0.1]]
+  pray_tips:
+    follow: 0.25
+    left: [[0.232, 0.03, -0.112], [0.97, 0, 0.2], [0, -1, 0], [0.13, 0.18, -0.118]]
+    right: [[0.235, 0.052, -0.11], [0.97, 0, 0.2], [0, -1, 0], [0.125, 0.205, -0.118]]
+  turn_down_right:
+    follow: 0.25
+    right: [[0.21, 0.195, -0.18], [0.75, 0.35, -0.55], [0.25, -0.93, -0.25], [0.03, 0.23, -0.16]]
+    left: [[0.26, -0.135, -0.15], [0.75, -0.38, -0.53], [-0.3, -0.92, 0.24], [0.165, 0.045, -0.1]]
+  pray_middle:
+    follow: 0.25
+    right: [[0.23, 0.092, -0.1], [0.25, 0, 0.97], [0, -1, 0], [0.12, 0.24, -0.11]]
+    left: [[0.24, -0.01, -0.1], [0.25, 0, 0.97], [0, -1, 0], [0.155, 0.155, -0.095]]
+  turn_down_middle:
+    follow: 0.25
+    left: [[0.22, 0.07, -0.125], [0.75, 0, -0.66], [0, -1, 0], [0.1, 0.205, -0.14]]
+    right: [[0.235, 0.012, -0.12], [0.75, 0, -0.66], [0, -1, 0], [0.13, 0.17, -0.125]]
+  pray_left:
+    follow: 0.25
+    left: [[0.225, 0.14, -0.045], [0.3, 0.05, 0.95], [0.05, -1, 0.04], [0.09, 0.26, -0.105]]
+    right: [[0.25, -0.06, -0.045], [0.3, -0.05, 0.95], [-0.05, -1, -0.04], [0.15, 0.09, -0.085]]
+  pray_left_low:
+    follow: 0.25
+    left: [[0.225, 0.125, -0.16], [0.75, 0, 0.65], [0, -1, 0], [0.09, 0.25, -0.125]]
+    right: [[0.25, -0.04, -0.16], [0.75, 0, 0.65], [0, -1, 0], [0.15, 0.12, -0.115]]
+
+  # steps 5 and 9: up to the sky, then a hand passes the forehead, then the hips
+  hands_up:
+    both: {upper: [0.55, 0.8, -0.2], fore: [0.5, -0.1, 0.85], fingers: [0.3, 0, 0.95], palm: [0.95, 0, -0.3]}
+  sky:              # straight arms in a V; the right palm carries the sky, the left one is open to the audience
+    follow_hands: {left: 0.6, right: 0.1}   # the rubber fingers are curled: with a level palm they point 30 deg up
+    right: {upper: [0.3, 0.53, 0.79], fore: [0.0, 0.38, 0.92], fingers: [0.15, 0.97, 0.17], palm: [0.4, -0.2, 0.9]}
+    left: {upper: [0.35, 0.25, 0.9], fore: [0, 0.1, 1], fingers: [0, 0.3, 0.95], palm: [1, 0, 0]}
+  sky_bends:
+    left: {upper: [0.4, 0.6, 0.69], fore: [0.38, -0.5, 0.78], fingers: [0.4, -0.42, 0.81], palm: [0.9, 0.1, -0.4]}
+    right: {upper: [0.35, 0.91, 0.22], fore: [0.45, -0.36, 0.82], fingers: [0.5, -0.3, 0.81], palm: [0.85, -0.1, -0.5]}
+  forehead:         # the finger tips of the left hand touch the temple: placed by the robot's own head
+    follow: {left: 0.2, right: 0.8}
+    left: [[0.19, 0.25, 0.185], [0.45, -0.87, 0.2], [-0.2, -0.3, -0.93], [0.07, 0.32, 0.1]]
+    right: [[0.2, 0.24, 0.0], [0.6, -0.75, 0.2], [0.3, -0.1, -0.95], [0.07, 0.31, -0.03]]
+  flat_down:        # both hands flat, fingers in, palms down, elbows high
+    follow: 0.7
+    left: [[0.165, 0.215, -0.115], [0.35, -0.86, -0.37], [-0.3, 0.25, -0.92], [0.05, 0.32, -0.015]]
+    right: [[0.155, 0.245, -0.23], [0.7, -0.5, -0.5], [-0.45, 0.15, -0.88], [0.04, 0.3, -0.1]]
+  hips:             # hands rest on the front of the hips, backs of the hands to the audience, elbows out
+    follow: 0.3
+    body: hips
+    left: [[0.05, 0.195, -0.24], [0.43, -0.6, -0.67], [-0.85, -0.5, -0.1], [-0.03, 0.29, -0.11]]
+    right: [[0.045, 0.2, -0.25], [0.42, -0.55, -0.72], [-0.85, -0.5, -0.12], [-0.05, 0.275, -0.12]]
+
+  # steps 8 and 10: the left palm is the tray, the right hand goes up, both palms face up when the coins clap
+  coin_up:
+    follow: {left: 0.5, right: 0.9}
+    right: [[0.15, 0.28, 0.01], [0.3, -0.1, 0.95], [-0.93, -0.2, 0.28], [0.05, 0.24, -0.15]]
+    left: [[0.235, -0.11, -0.21], [0.45, -0.89, 0.1], [-0.22, 0, 0.975], [0.16, 0.03, -0.15]]   # the palm leans 13 deg to the body: the wrist turns no further
+  coin_clap_right:
+    follow: {left: 0.4, right: 0.25}
+    right: [[0.215, 0.125, -0.145], [0.75, 0.65, 0.05], [0, 0, 1], [0.05, 0.19, -0.17]]
+    left: [[0.235, -0.105, -0.205], [0.45, -0.89, 0.1], [-0.22, 0, 0.975], [0.16, 0.03, -0.15]]   # further out the arm is too short
+  coin_up_middle:
+    follow: {left: 0.5, right: 0.9}
+    right: [[0.16, 0.235, 0.02], [0.3, -0.2, 0.93], [-0.95, -0.1, 0.28], [0.07, 0.235, -0.14]]
+    left: [[0.22, 0, -0.235], [0.55, -0.83, 0], [0, 0, 1], [0.11, 0.115, -0.15]]
+  coin_clap_middle:
+    follow: {left: 0.4, right: 0.25}
+    right: [[0.24, 0.065, -0.188], [0.85, -0.52, 0], [0, 0, 1], [0.09, 0.15, -0.17]]
+    left: [[0.225, 0.04, -0.255], [0.75, -0.6, -0.15], [0.1, -0.1, 0.99], [0.09, 0.13, -0.165]]
+  mouth:            # the right hand comes to the mouth, palm to the face
+    follow: {left: 0.6, right: 0.5}
+    right: [[0.2, 0.05, -0.025], [0.35, -0.4, 0.85], [-0.9, 0.1, 0.4], [0.11, 0.11, -0.15]]
+    left: [[0.25, 0.19, -0.2], [0.92, -0.06, -0.35], [0.35, 0, 0.93], [0.07, 0.17, -0.17]]
+  coin_clap_left:   # third clap, low on the left
+    follow: {left: 0.4, right: 0.25}
+    right: [[0.22, 0, -0.228], [0.75, -0.62, -0.25], [0.2, -0.15, 0.97], [0.1, 0.125, -0.165]]
+    left: [[0.195, 0.135, -0.3], [0.88, -0.3, -0.35], [0.35, 0, 0.93], [0.06, 0.15, -0.175]]
+
+  # steps 12 and 16: wings, the elbows stay low
+  hips_leave:       # the hands leave the hips low and wide, fingers down
+    right: {upper: [0.33, 0.22, -0.92], fore: [0.6, 0.6, -0.52], fingers: [0.75, 0.3, -0.6], palm: [-0.4, -0.55, -0.75]}
+    left: {upper: [0.22, 0.46, -0.86], fore: [0.75, 0.05, -0.66], fingers: [0.7, -0.2, -0.68], palm: [-0.5, -0.7, -0.5]}
+  wings_up:
+    both: {upper: [0.27, 0.45, -0.85], fore: [0.55, 0.55, 0.62], fingers: [0.25, 0.35, 0.9], palm: [0.9, 0.25, -0.35]}
+  wings_down:
+    both: {upper: [0.25, 0.5, -0.83], fore: [0.5, 0.8, 0.3], fingers: [0.45, 0.86, 0.05], palm: [0.25, 0, -0.97]}
+  wings_out:
+    both: {upper: [0.27, 0.38, -0.88], fore: [0.6, 0.78, -0.05], fingers: [0.6, 0.78, -0.15], palm: [0, -0.2, -1]}
+
+  # steps 13 and 16: gathered at the belly, then one hand passes the face, wrist first, up to the sky
+  gathered:
+    follow: 0.7
+    left: [[0.18, 0.07, -0.28], [0.6, -0.45, -0.66], [-0.75, -0.55, -0.3], [0.055, 0.165, -0.18]]
+    right: [[0.185, 0.115, -0.29], [0.6, -0.45, -0.66], [-0.75, -0.55, -0.3], [0.055, 0.18, -0.175]]
+  left_passes_chest:
+    left: {upper: [0.8, 0.36, -0.47], fore: [0.5, -0.79, 0.35], fingers: [0.5, -0.78, -0.38], palm: [-0.6, 0, -0.8]}
+    right: {upper: [0.5, 0.53, -0.68], fore: [0.8, 0.41, -0.42], fingers: [0.7, -0.3, -0.64], palm: [-0.6, -0.5, -0.42]}
+  left_passes_face: # before mouth and nose of the robot
+    follow: {left: 0.3, right: 1}
+    left: [[0.28, 0.15, 0.12], [0.55, -0.8, 0.1], [-0.3, -0.1, -0.95], [0.15, 0.25, -0.01]]
+    right: {upper: [0.55, 0.65, -0.53], fore: [0.72, 0.6, -0.25], fingers: [0.78, -0.2, -0.6], palm: [-0.6, -0.35, -0.7]}
+  left_over_head:   # level, palm down, above the top of the head
+    follow: {left: 0.3, right: 1}
+    left: [[0.2, 0.13, 0.25], [0.6, -0.78, -0.05], [-0.3, -0.17, -0.93], [0.12, 0.2, 0.11]]
+    right: {upper: [0.5, 0.83, -0.24], fore: [0.68, 0.73, 0], fingers: [0.78, 0, -0.62], palm: [-0.6, -0.15, -0.78]}
+  left_sky:
+    left: {upper: [0.58, 0.07, 0.81], fore: [0, -0.32, 0.95], fingers: [0.25, -0.05, 0.97], palm: [0.95, -0.1, -0.25]}
+    right: {upper: [0.42, 0.9, 0.1], fore: [0.05, 0.95, 0.3], fingers: [0.6, 0.78, -0.18], palm: [0, -0.22, -0.97]}
+
+  left_falls:       # the arm comes down in front of the body, not around the side
+    left: {upper: [0.86, 0.36, 0.32], fore: [0.4, -0.6, 0.68], fingers: [0.7, -0.55, 0.45], palm: [-0.2, -0.77, -0.6]}
+    right: {upper: [0.38, 0.7, -0.6], fore: [0.5, 0.6, 0.62], fingers: [0.8, 0.42, 0.4], palm: [0.4, 0.1, -0.9]}
+
+  right_passes_low: # the right wrist passes beside the head, at the height of the mouth, the fingers hang
+    follow: {left: 1, right: 0.3}
+    right: [[0.22, 0.235, 0.12], [0.55, -0.42, -0.72], [-0.6, 0.35, -0.7], [0.12, 0.29, 0.0]]
+    left: {upper: [0.42, 0.78, -0.46], fore: [0.9, 0.2, -0.38], fingers: [0.66, 0, -0.75], palm: [-0.7, -0.35, -0.62]}
+  right_passes_high: # above the top of the head
+    follow: {left: 1, right: 0.3}
+    right: [[0.2, 0.21, 0.24], [0.75, -0.52, -0.4], [-0.5, 0, -0.86], [0.12, 0.255, 0.115]]
+    left: {upper: [0.45, 0.88, -0.1], fore: [0.66, 0.75, 0], fingers: [0.7, 0.4, -0.6], palm: [-0.5, -0.2, -0.72]}
+  right_sky:
+    right: {upper: [0.48, 0.36, 0.8], fore: [0.05, -0.2, 0.98], fingers: [0.3, -0.05, 0.95], palm: [0.95, -0.1, -0.3]}
+    left: {upper: [0.4, 0.91, -0.02], fore: [0.3, 0.9, 0.32], fingers: [0.6, 0.79, 0.1], palm: [0.5, -0.4, -0.77]}
+  right_falls:      # the elbow a little in front of the shoulder: stretched out exactly to the side the shoulder joints would race
+    follow: {left: 1, right: 0.35}
+    right: {upper: [0.66, 0.74, 0.02], fore: [0.3, -0.68, 0.65], fingers: [0.75, -0.45, 0.45], palm: [-0.1, -0.8, -0.6]}
+    left: {upper: [0.52, 0.72, -0.46], fore: [0.86, 0.48, 0.06], fingers: [0.8, 0.25, -0.54], palm: [-0.5, -0.3, -0.8]}
+
+  # step 14 and in 16: what can I say. First the closed hand (back to the audience), then the palms open to the audience
+  right_hangs:      # the wrist rises first, the hand still hangs
+    right: {upper: [0.25, 0.8, -0.55], fore: [0.8, -0.52, 0.28], fingers: [0.6, -0.65, -0.45], palm: [-0.7, -0.15, -0.7]}
+  left_waits:       # the left hand stays on the hip; it opens after the right one
+    follow: 0.6
+    left: [[0.1, 0.195, -0.2], [0.7, -0.4, -0.59], [-0.6, -0.78, -0.18], [-0.05, 0.254, -0.136]]
+  right_rises:
+    follow: {left: 0.6, right: 1}
+    right: {upper: [0.42, 0.5, -0.76], fore: [0.72, 0.18, 0.67], fingers: [0.45, -0.45, 0.77], palm: [-0.87, 0, 0.5]}
+    left: [[0.1, 0.195, -0.2], [0.7, -0.4, -0.59], [-0.6, -0.78, -0.18], [-0.05, 0.254, -0.136]]
+  right_pushes:     # the hand stands, its back to the audience; from here it is thrown open
+    follow: {left: 0.6, right: 1}
+    right: {upper: [0.4, 0.3, -0.86], fore: [0.8, 0.54, 0.24], fingers: [0.35, 0.15, 0.92], palm: [-0.93, 0.05, 0.35]}
+    left: [[0.1, 0.195, -0.2], [0.7, -0.4, -0.59], [-0.6, -0.78, -0.18], [-0.05, 0.254, -0.136]]
+  what_can_i_say:
+    left: {upper: [0.42, 0.38, -0.82], fore: [0.78, 0.36, -0.5], fingers: [0.35, 0.45, -0.82], palm: [0.93, 0, 0.38]}
+    right: {upper: [0.33, 0.24, -0.91], fore: [0.64, 0.42, -0.64], fingers: [0.2, 0.5, -0.84], palm: [0.97, 0, 0.23]}
+  hands_rise:       # fingers in, thumbs up, on the way to the heart
+    follow: 0.3
+    right: [[0.19, 0.115, -0.13], [0.45, -0.88, -0.05], [-0.8, -0.35, 0.45], [0.05, 0.17, -0.185]]
+    left: [[0.25, 0.05, -0.155], [0.45, -0.88, 0], [-0.8, -0.4, 0.4], [0.08, 0.15, -0.18]]
+  heart:            # both hands flat on the heart, one over the other, backs to the audience
+    follow: 0.2
+    body: chest
+    right: [[0.18, 0.1, -0.06], [0.05, -0.91, 0.4], [-1, -0.05, 0], [0.06, 0.185, -0.165]]
+    left: [[0.262, 0.08, -0.045], [0.05, -0.98, 0.15], [-1, 0, -0.1], [0.11, 0.16, -0.155]]
+  heart_sinks:      # the hands slide down, still one over the other
+    follow: 0.6
+    right: [[0.18, 0.105, -0.2], [0.1, -0.95, -0.1], [-0.97, -0.1, -0.2], [0.05, 0.2, -0.16]]
+    left: [[0.255, 0.09, -0.185], [0.1, -0.95, -0.15], [-0.97, -0.1, -0.2], [0.09, 0.17, -0.165]]
+  slide_down:
+    follow: 0.6
+    both: [[0.17, 0.17, -0.27], [0.2, -0.1, -0.97], [-0.95, -0.2, -0.2], [0.04, 0.23, -0.15]]
+
+  # steps 17, 19, 20: one hand far out and level, palm down, the other one follows at the belly
+  right_level:
+    follow: {left: 0.8, right: 1}
+    right: {upper: [0.28, 0.24, -0.93], fore: [0.35, 0.92, -0.13], fingers: [0.6, 0.78, -0.15], palm: [-0.1, -0.1, -0.99]}
+    left: [[0.22, -0.05, -0.22], [0.45, -0.8, -0.4], [-0.5, 0.15, -0.85], [0.14, 0.09, -0.16]]
+  right_curls:      # the hand folds and comes home
+    follow: 0.9
+    right: [[0.19, 0.2, -0.29], [0.93, 0.05, -0.35], [-0.35, 0.05, -0.93], [0.06, 0.155, -0.18]]
+    left: [[0.175, 0.065, -0.255], [0.77, -0.48, -0.42], [-0.4, 0.1, -0.91], [0.06, 0.185, -0.175]]
+  right_whip:       # the wrist already goes out, the hand still trails inward
+    right: {upper: [0.42, 0.2, -0.87], fore: [0.75, 0.3, -0.6], fingers: [0.65, -0.5, -0.55], palm: [-0.55, -0.15, -0.8]}
+  left_whip:
+    left: {upper: [0.42, 0.05, -0.9], fore: [0.72, 0, -0.7], fingers: [0.65, -0.4, -0.65], palm: [-0.6, -0.15, -0.78]}
+  right_dips:       # the wrist goes out first, the fingers hang
+    follow: 0.9
+    right: {upper: [0.15, 0.27, -0.95], fore: [0.52, 0.63, -0.57], fingers: [0.72, 0.28, -0.63], palm: [-0.6, -0.2, -0.77]}
+    left: [[0.17, 0.02, -0.275], [0.5, -0.35, -0.79], [-0.75, 0.25, -0.6], [0.07, 0.15, -0.175]]
+  left_level:
+    follow: {left: 1, right: 0.8}
+    left: {upper: [0.4, 0.48, -0.78], fore: [0.7, 0.7, 0.08], fingers: [0.6, 0.77, -0.2], palm: [0, -0.2, -0.98]}
+    right: [[0.2, -0.03, -0.19], [0.6, -0.72, -0.35], [-0.3, 0.2, -0.93], [0.12, 0.13, -0.145]]
+  left_curls:
+    follow: 0.9
+    left: [[0.2, 0.195, -0.275], [0.85, -0.12, -0.5], [-0.5, 0, -0.86], [0.06, 0.165, -0.175]]
+    right: [[0.18, 0.16, -0.225], [0.85, -0.47, -0.22], [-0.2, 0.1, -0.97], [0.05, 0.2, -0.165]]
+  left_dips:
+    follow: 0.9
+    left: [[0.18, 0.195, -0.315], [0.6, 0.12, -0.79], [-0.72, -0.35, -0.58], [0.05, 0.16, -0.18]]
+    right: [[0.17, 0.09, -0.285], [0.45, -0.25, -0.86], [-0.8, 0.2, -0.5], [0.05, 0.175, -0.18]]
+
+  # steps 18 and 20: hands up, fingers to the temples with high elbows, then to the shoulders
+  arms_up:
+    both: {upper: [0.42, 0.8, -0.4], fore: [0.75, 0.25, 0.6], fingers: [0.35, 0.1, 0.93], palm: [0.93, -0.15, -0.33]}
+  hands_high:       # palms to the audience
+    both: {upper: [0.5, 0.86, -0.04], fore: [0.5, -0.2, 0.84], fingers: [0.35, -0.15, 0.92], palm: [0.85, -0.35, -0.38]}
+  temples:          # the finger tips touch the temples: placed by the robot's own head
+    follow: 0.2
+    left: [[0.09, 0.235, 0.195], [0.7, -0.68, 0.2], [-0.15, -0.35, -0.92], [0.07, 0.31, 0.05]]
+    right: [[0.09, 0.21, 0.195], [0.7, -0.68, 0.2], [-0.15, -0.35, -0.92], [0.07, 0.3, 0.05]]
+  temples_stay:
+    follow: 0.3
+    left: [[0.1, 0.235, 0.17], [0.66, -0.71, 0.24], [-0.2, -0.45, -0.87], [0.07, 0.31, 0.02]]
+    right: [[0.1, 0.22, 0.17], [0.66, -0.71, 0.24], [-0.2, -0.45, -0.87], [0.07, 0.3, 0.02]]
+  temples_sink:
+    follow: 0.5
+    both: [[0.16, 0.24, 0.075], [0.55, -0.75, 0.35], [-0.3, -0.6, -0.72], [0.07, 0.3, -0.06]]
+  shoulders:
+    follow: 0.35
+    body: chest
+    both: [[0.2, 0.215, -0.08], [-0.4, -0.5, 0.77], [-0.85, -0.1, -0.5], [0.06, 0.18, -0.17]]
+  roll_down:
+    follow: 0.7
+    both: [[0.25, 0.185, -0.22], [0.5, -0.8, 0.1], [-0.55, -0.2, 0.75], [0.07, 0.18, -0.17]]
+
+  # step 21: the arms swing with the walk
+  swing_right:
+    right: {upper: [0.05, 0.68, -0.72], fore: [0.1, 0.62, -0.78], fingers: [0.2, 0.75, -0.6], palm: [-0.2, -0.55, -0.8]}
+  swing_left:
+    left: {upper: [0.3, 0.5, -0.8], fore: [0.35, 0.8, -0.5], fingers: [0.45, 0.88, -0.12], palm: [0, -0.1, -1]}
+
+  # step 22: lasso with the right arm; step 23: with the left one
+  hip_left:
+    follow: 0.3
+    body: hips
+    left: [[0.05, 0.19, -0.24], [0.43, -0.62, -0.65], [-0.85, -0.5, -0.1], [-0.03, 0.29, -0.11]]
+  lasso_level:
+    right: {upper: [0.55, 0.75, -0.3], fore: [0.95, 0.25, 0.05], fingers: [0.95, 0.15, 0.2], palm: [0.2, -0.3, -0.93]}
+  lasso_rises:
+    right: {upper: [0.45, 0.82, 0.32], fore: [0.82, 0.28, 0.5], fingers: [0.88, 0.27, 0.38], palm: [0.3, -0.4, -0.87]}
+  lasso_up:
+    right: {upper: [0.3, 0.76, 0.58], fore: [0.25, 0.28, 0.93], fingers: [0.25, 0.1, 0.96], palm: [0.95, -0.05, -0.25]}
+  lasso_bends:
+    follow: 0.9
+    right: [[0.21, 0.27, 0.09], [0.3, 0, 0.95], [0.93, 0, -0.3], [0.12, 0.23, -0.09]]
+  lasso_open:
+    right: {upper: [0.2, 0.86, 0.46], fore: [0.25, 0.35, 0.9], fingers: [0.1, 0.5, 0.86], palm: [1, -0.05, -0.1]}
+  arm_diagonal:
+    right: {upper: [0.08, 0.45, -0.89], fore: [0.1, 0.62, -0.78], fingers: [0.65, 0.2, -0.73], palm: [-0.6, -0.5, -0.6]}
+  elbow_first:      # the elbow lifts, the hand hangs
+    follow: 0.9
+    left: [[0.25, 0.25, -0.13], [0.6, -0.4, -0.65], [-0.6, -0.6, -0.4], [0.07, 0.28, -0.1]]
+  arms_low:
+    follow: 0.5
+    both: [[0.08, 0.24, -0.33], [0.3, 0.1, -0.95], [-0.2, -1, 0], [-0.01, 0.21, -0.18]]
+
+keys:
+  0.10: {follow: 0}  # 1: stays as it is, the user likes it
+  4.70: {follow: 0}
+  5.12: keep
+  5.33: chin         # 2
+  5.44: chin
+  5.76: thrown_open
+  6.10: {use: thrown_open, held: 1}
+  6.28: palms_down
+  6.48: wrists_lead
+  6.67: wrists_in
+  6.87: low
+  7.22: right_up     # 3
+  7.45: right_offer
+  7.72: right_back
+  7.97: left_chest
+  8.10: left_up
+  8.30: left_offer
+  8.47: left_back
+  8.70: keep
+  9.19: pray_right   # 4
+  9.29: pray_right_tips
+  9.39: turn_down_right
+  9.48: pray_up_tips
+  9.58: pray_middle
+  9.65: pray_middle
+  9.75: pray_tips
+  9.85: turn_down_middle
+  10.08: pray_left
+  10.22: pray_left_low
+  10.47: keep
+  10.80: keep
+  10.93: hands_up    # 5
+  11.18: sky
+  11.48: {use: sky, held: 1}
+  11.65: sky_bends
+  11.80: forehead
+  11.95: flat_down
+  12.15: hips
+  12.55: {use: hips, held: 1}
+  12.75: keep
+  12.96: pray_right  # 6
+  13.05: pray_right_tips
+  13.14: turn_down_right
+  13.25: pray_up_tips
+  13.37: pray_middle
+  13.47: pray_tips
+  13.57: turn_down_middle
+  13.83: pray_left
+  13.94: pray_left_low
+  14.20: keep
+  14.76: {use: right_up, right: {upper: [0.75, 0.23, -0.6], fore: [0.7, 0.48, 0.5], fingers: [0.35, 0.05, 0.93], palm: [-0.93, 0, 0.35]}, left: [[0.2, -0.045, -0.165], [0.6, -0.75, -0.25], [-0.65, -0.3, -0.7], [0.125, 0.115, -0.125]]}   # 7
+  15.02: right_offer
+  15.27: {use: right_back, right: [[0.25, 0.21, -0.205], [0.9, -0.25, -0.35], [-0.35, -0.85, -0.3], [0.08, 0.22, -0.145]]}
+  15.53: {use: left_chest, left: [[0.24, 0.0, -0.07], [0.45, -0.85, 0.25], [-0.45, 0, -0.9], [0.1, 0.07, -0.135]]}
+  15.66: {use: left_up, left: [[0.25, 0.05, -0.08], [0.2, -0.3, 0.93], [-0.95, 0.1, 0.25], [0.1, 0.075, -0.135]]}
+  15.85: {use: left_offer, left: [[0.265, 0.115, -0.215], [0.85, 0.2, -0.4], [0.4, 0, 0.9], [0.11, 0.095, -0.145]]}
+  16.02: left_back
+  16.30: keep
+  16.72: coin_up     # 8
+  16.90: coin_clap_right
+  17.12: coin_up_middle
+  17.40: coin_clap_middle
+  17.58: mouth
+  17.83: coin_clap_left
+  18.10: keep
+  18.40: keep
+  18.51: hands_up    # 9
+  18.74: sky
+  19.03: {use: sky, held: 1}
+  19.21: sky_bends
+  19.36: forehead
+  19.50: flat_down
+  19.70: hips
+  19.96: {use: hips, held: 1}
+  20.12: keep
+  20.40: coin_up     # 10
+  20.60: coin_clap_right
+  20.86: coin_up_middle
+  21.10: coin_clap_middle
+  21.36: mouth
+  21.62: coin_clap_left
+  21.80: keep
+  22.05: hips        # 11
+  23.72: {use: hips, held: 1}
+  23.92: hips_leave   # 12
+  24.05: wings_out
+  24.25: {use: wings_up, lag: 0.03}
+  24.41: {use: wings_down, lag: 0.03}
+  24.64: {use: wings_up, lag: 0.03}
+  24.86: {use: wings_down, lag: 0.03}
+  25.10: {use: wings_up, lag: 0.03}
+  25.36: wings_out
+  25.70: gathered    # 13
+  25.88: left_passes_chest
+  25.945: left_passes_face
+  26.04: left_over_head
+  26.23: left_sky
+  26.50: left_falls
+  26.75: gathered
+  26.935: right_passes_low
+  27.015: right_passes_high
+  27.215: right_sky
+  27.46: right_falls
+  27.64: {use: right_hangs, left: skip}
+  27.82: right_rises # 14
+  27.94: right_pushes
+  28.02: {use: left_waits, right: skip}
+  28.10: {use: what_can_i_say, left: skip}
+  28.23: what_can_i_say
+  28.35: {use: what_can_i_say, held: 1}
+  28.60: hands_rise  # 15
+  28.77: heart
+  29.37: {use: heart, held: 1}
+  29.49: heart_sinks
+  29.62: slide_down
+  29.92: hips
+  31.24: {use: hips, held: 1}
+  31.42: hips_leave   # 16
+  31.55: wings_out
+  31.72: {use: wings_up, lag: 0.03}
+  31.89: {use: wings_down, lag: 0.03}
+  32.11: {use: wings_up, lag: 0.03}
+  32.32: {use: wings_down, lag: 0.03}
+  32.57: {use: wings_up, lag: 0.03}
+  32.83: wings_out
+  33.20: gathered
+  33.375: left_passes_chest
+  33.44: left_passes_face
+  33.54: left_over_head
+  33.74: left_sky
+  34.01: left_falls
+  34.24: gathered
+  34.43: right_passes_low
+  34.51: right_passes_high
+  34.71: right_sky
+  34.94: right_falls
+  35.26: {use: right_hangs, left: skip, right: {upper: [0.4, 0.4, -0.82], fore: [0.75, -0.64, -0.1], fingers: [0.6, -0.65, -0.45], palm: [-0.75, -0.3, -0.6]}}
+  35.42: right_rises
+  35.52: right_pushes
+  35.60: {use: left_waits, right: skip}
+  35.68: {use: what_can_i_say, left: skip}
+  35.81: what_can_i_say
+  35.96: {use: what_can_i_say, held: 1}
+  36.17: hands_rise
+  36.35: heart
+  36.97: {use: heart, held: 1}
+  37.17: {use: right_curls, right: [[0.19, 0.24, -0.29], [0.5, 0.05, -0.86], [-0.85, -0.1, -0.5], [0.04, 0.2, -0.165]], left: [[0.23, 0.03, -0.25], [0.6, -0.35, -0.72], [-0.6, 0.2, -0.7], [0.11, 0.14, -0.165]]}
+  37.40: right_level # 17
+  37.75: right_curls
+  37.86: {use: right_whip, left: skip}
+  37.99: right_dips
+  38.22: right_level
+  38.62: right_curls
+  38.88: keep        # 18
+  39.07: arms_up
+  39.18: hands_high
+  39.36: {use: temples, lag: 0.02}
+  39.48: temples_stay
+  39.62: temples_sink
+  39.78: shoulders
+  39.90: {use: shoulders, held: 1}
+  40.08: roll_down
+  40.30: keep
+  40.68: keep
+  41.06: left_level  # 19
+  41.47: left_curls
+  41.65: {use: left_whip, right: skip}
+  41.78: left_dips
+  42.05: left_level
+  42.45: left_curls
+  42.64: keep        # 20
+  42.79: arms_up
+  42.90: hands_high
+  43.08: {use: temples, lag: 0.02}
+  43.20: temples_stay
+  43.34: temples_sink
+  43.50: shoulders
+  43.64: {use: shoulders, held: 1}
+  43.86: roll_down
+  44.10: keep
+  44.42: keep
+  44.77: right_level
+  45.22: right_curls
+  45.37: {use: right_whip, left: skip}
+  45.50: right_dips
+  45.75: right_level
+  46.17: right_curls
+  46.36: keep
+  46.55: arms_up
+  46.68: hands_high
+  46.86: {use: temples, lag: 0.02}
+  47.00: temples_stay
+  47.14: temples_sink
+  47.32: shoulders
+  47.48: {use: shoulders, held: 1}
+  47.66: roll_down
+  47.90: keep
+  48.28: keep
+  48.62: left_level
+  49.05: left_curls
+  49.16: {use: left_whip, right: skip}
+  49.29: left_dips
+  49.58: left_level
+  50.05: left_curls
+  50.28: keep
+  50.55: swing_right # 21
+  50.88: keep
+  51.18: swing_left
+  51.36: swing_left
+  51.70: keep
+  52.02: keep
+  52.27: {use: [hip_left, lasso_level]}   # 22
+  52.40: {use: [hip_left, lasso_rises]}
+  52.56: {use: [hip_left, lasso_up]}
+  52.92: {use: [hip_left, lasso_bends]}
+  53.30: {use: [hip_left, lasso_up], right: {upper: [0.3, 0.85, 0.43], fore: [0.4, 0.15, 0.9], fingers: [0.4, 0.05, 0.91], palm: [0.9, 0, -0.4]}}
+  53.48: {use: [hip_left, lasso_open]}
+  53.62: {use: [hip_left, lasso_open], right: {upper: [0.4, 0.9, 0.08], fore: [0.38, 0.4, 0.84], fingers: [0.1, 0.42, 0.9], palm: [1, -0.05, -0.1]}}
+  53.71: {use: [hip_left, lasso_open], right: {upper: [0.42, 0.78, -0.46], fore: [0.5, 0.52, 0.69], fingers: [0.2, 0.5, 0.84], palm: [0.95, -0.05, -0.2]}}
+  53.88: keep
+  54.02: elbow_first # 23
+  54.40: {use: arm_diagonal, left: {upper: [0.38, 0.68, 0.63], fore: [0.05, 0.46, 0.89], fingers: [0.35, 0.3, 0.88], palm: [0.93, -0.1, -0.33]}}
+  54.90: {use: arm_diagonal, left: [[0.21, 0.25, 0.1], [0.3, 0, 0.95], [0.93, 0, -0.3], [0.12, 0.22, -0.08]]}
+  55.18: {use: arm_diagonal, left: {upper: [0.4, 0.82, 0.4], fore: [0.45, 0.2, 0.87], fingers: [0.25, 0.1, 0.96], palm: [0.95, -0.1, -0.25]}}
+  55.32: {use: arm_diagonal, left: {upper: [0.38, 0.77, 0.52], fore: [0.15, 0.47, 0.87], fingers: [0, 0.35, 0.94], palm: [1, -0.05, 0]}}
+  55.47: {use: arm_diagonal, left: {upper: [0.5, 0.86, 0.05], fore: [0.3, 0.36, 0.87], fingers: [0.1, 0.4, 0.9], palm: [1, -0.05, -0.1]}}
+  55.59: {use: arm_diagonal, left: {upper: [0.5, 0.52, -0.69], fore: [0.5, 0.72, 0.48], fingers: [0.2, 0.5, 0.84], palm: [0.95, -0.05, -0.2]}}
+  55.75: arms_low    # 24
+  55.95: arms_low
+  57.50: arms_low

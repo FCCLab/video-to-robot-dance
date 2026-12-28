@@ -1,0 +1,26 @@
+# The trained dances, beside Unitree's own controller. It starts in standby and moves nothing; the person starts a dance
+# on the console (tab Dance). restart "no": after a crash a person looks first.
+services:
+  g1-controller-dance:
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
+    image: g1-deploy-dev:latest
+    container_name: g1-controller-dance
+    profiles: ["robot"]
+    network_mode: host
+    restart: "no"
+    cap_add: [SYS_NICE] # real-time priority for the threads that move the robot
+    ulimits:
+      rtprio: 60
+    stop_grace_period: 15s
+    environment:
+      DANCE_INTERFACE: ${G1_DDS_INTERFACE:-enP8p1s0}
+    volumes:
+      - ${DANCE_APP:-${HOME}/.g1-controller-dance}:/app:ro
+      - ./dances:/dances:ro
+      - ${HOME}/.g1-controller-dance-runs:/runs # joints, lean, torque of every dance
+      - ./entrypoint.sh:/entrypoint.sh:ro
+    entrypoint: ["/entrypoint.sh"]

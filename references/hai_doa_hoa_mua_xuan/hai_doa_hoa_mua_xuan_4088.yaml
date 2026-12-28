@@ -1,0 +1,35 @@
+# Camera for the TikTok cut of hai_doa_hoa_mua_xuan (camera_moves.py --plan). Beats count from the drop (step 2 starts).
+# For the phone video videos/IMG_4088.MOV of 2026-12-28 12:03 (wide, seen from low down), run 20261228_040405.
+# beat: [zoom, middle x, middle y, how, why]   x, y = share of the picture, x < 0.5 = left in the picture
+# how: cut = new picture, snap = quick, on the beat (snap 0.8 = takes 0.8 s)
+#      card 1..3 = this small picture (dancer, skeleton, simulation) glides down evenly during one beat and arrives exactly on the beat, away = all glide out
+start: [1.44, 0.57, 0.30]
+closer: [2.49, 0.595, 0.225]  # the picture just before beat 0: slowly in to the face, an S curve
+beats:
+  0: [1.159, 0.568, 0.5, cut, the music starts - whole robot]
+  1: [1.409, 0.409, 0.37, snap, pick the flower - go with the hands to the branch]
+  2: [1.295, 0.455, 0.38, snap, pull the branch - the camera is pulled back too]
+  3: [1.432, 0.375, 0.37, snap, second pick - in again]
+  4: [1.170, 0.500, 0.47, snap, the arms swing down - let go]
+  8: [1.057, 0.534, 0.52, snap 0.8, the camera goes back until the robot is one picture of the ring; it stays still while the ring turns]
+  16: [1.534, 0.511, 0.33, snap 0.28, words from the mouth - one firm zoom in]
+  17: [1.148, 0.523, 0.5, snap 0.5, the words fly out to you - then a rest]
+  # three waves: 10 %, 18 %, 26 % out (the user's numbers, true at --power 0.88), a short stop after each
+  19: [2.136, 0.506, 0.267, snap 0.5, flower under the chin - very close, room for the three waves]
+  21: [1.909, 0.500, 0.31, snap 0.38 card 1, wave 1 - 10 % out, the first picture lands on the beat]
+  22: [1.540, 0.534, 0.37, snap 0.38 card 2, wave 2 - 18 % out, the second lands]
+  23: [1.000, 0.500, 0.56, snap 0.42 card 3, wave 3 - as wide as the phone filmed, free space over the head, the whole robot with its feet under the three pictures, the third lands]
+  # then the camera rests about 2 s (user, 2026-12-28: too fast makes people dizzy)
+  29.25: [1.886, 0.432, 0.315, snap 0.7 away, last sung word (13.9-14.3 s) - the pictures go and in the same move the camera goes to the face]
+
+# The ring of --ring, all as [beat of arrival, beats it takes]; it turns once around at one even speed, never stops
+# order: real robot, dancer, skeleton, simulation, real robot again
+ring:
+  - {open: [9.5, 2], turn: [16, 8], close: [16.3, 1.3]}
+
+# Picture effects (--effects): no petals, no glints (user, 2026-12-28), no flash either (in HDR it was a dull pink)
+effects:
+  petals: {}
+  glints: {}
+  flash: {}
+  glow: {}

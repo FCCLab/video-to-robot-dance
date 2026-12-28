@@ -1,0 +1,10 @@
+# Picking the flower: only the wrists turn, the hands stay in line with the forearms (user, 2026-12-27).
+start: 2.10
+end: 3.69
+keys:            # [right, left]; high = palm to the back, low = palm turned up
+  2.38: [high, low]
+  2.69: [low, high]
+  3.05: [high, low]
+  3.43: [low, high]
+extra: 20
+nudge: {3.55: {right_shoulder_roll_joint: -2.5}}

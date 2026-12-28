@@ -1,0 +1,14 @@
+# Step 8 "Búp sen nở": the head of the robot leans the way of HER HEAD (user, 2026-12-28: it leaned the wrong way).
+# In the flower pose her trunk leans to the right of the picture (+12 deg), but her head tilts to the left (-18 ... -33 deg).
+# The G1 has no neck: up to v29b its head went with her trunk, +11 deg to the right. Now the trunk follows her head.
+# Base: huongly_g1_v29b. Apply with lean_head.py; only the waist and, inside the flower, the arms change.
+start: 13.45           # the bud is at its top; her head begins to tilt at 13.50
+end: 16.60             # the old lean has died away too (0.4 deg), so the trunk comes up once and never swings to the wrong side
+head:                  # time s: [lean, turn, nod] deg; lean - = to the left of the picture; turn, nod = added to the dance
+  14.02: [-15, 0, 0]   # her head is deepest at 13.97
+  14.90: [-15, 0, 0]   # held until the arms leave the flower
+upright:               # time s: 0..1; the hands stay a level cup around the tilted head as hers do (her cup leans only 2-12 deg)
+  13.45: 0
+  13.95: 0.75
+  14.90: 0.75
+  15.60: 0             # from here on the arms are the old ones again, only the trunk still comes up

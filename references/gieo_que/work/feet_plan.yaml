@@ -1,0 +1,86 @@
+# Foot steps. Place = [forward, left] in m from the start, turn in deg (+ = toes to the robot's left).
+# lift / land in s, high = m over the floor. touch: flat | heel (toes up, no weight) ; flat: s when that sole comes down.
+# heel_up: [starts, up, starts down, down] s, the ball of the foot stays: the free knee bends in.
+# via: way of the foot in the air, [s, forward, left, height, toes down deg (- = up), turn deg].
+# Sideways = dancer x 0.84 (size of the robot), +-2 cm wider; forward = 0.4 of the dancer; no crossing of the legs.
+# Feet are turned out about half as much as the dancer's: with bent knees more would look bow-legged.
+feet:
+  start: {left: [0.0, 0.061, 1], right: [0.0, -0.081, -4]}
+  steps:
+    # 2 thrown out: right heel far out, weight stays left
+    - {foot: right, lift: 5.40, land: 5.67, to: [0.06, -0.310], turn: -7, high: 0.05, touch: heel}
+    - {foot: right, lift: 6.08, land: 6.42, to: [0.0, -0.081], turn: -4, high: 0.035}
+    # 3 offered right, then left: the foot of that side goes to the front on its heel
+    - {foot: right, lift: 6.95, land: 7.38, to: [0.17, -0.210], turn: -8, high: 0.08, touch: heel}
+    - {foot: right, lift: 7.54, land: 7.88, to: [0.0, -0.120], turn: -7, high: 0.03}
+    - {foot: left, lift: 7.98, land: 8.30, to: [0.13, 0.015], turn: 3, high: 0.045, touch: heel}
+    - {foot: left, lift: 8.47, land: 8.80, to: [0.0, 0.027], turn: 3, high: 0.03}
+    # 5 left foot turned out while the arms are thrown up; then the weight goes left, right heel up
+    - {foot: left, lift: 10.92, land: 11.19, to: [0.0, 0.045], turn: 32, high: 0.03}
+    - {foot: left, lift: 11.80, land: 12.02, to: [0.0, 0.120], turn: 2, high: 0.03}
+    - {foot: right, heel_up: [12.02, 12.17, 12.70, 12.86], tilt: 24, turn: 8}
+    - {foot: left, lift: 13.00, land: 13.24, to: [0.0, 0.013], turn: 4, high: 0.03}
+    # 7 as 3, higher
+    - {foot: right, lift: 14.48, land: 15.00, to: [0.18, -0.270], turn: -9, high: 0.12, touch: heel, hold: 0.2}
+    - {foot: right, lift: 15.10, land: 15.42, to: [0.0, -0.145], turn: -5, high: 0.03}
+    - {foot: left, lift: 15.50, land: 15.88, to: [0.12, -0.005], turn: 6, high: 0.06, touch: heel}
+    - {foot: left, lift: 16.02, land: 16.34, to: [0.0, -0.003], turn: 2, high: 0.03}
+    # 9 as 5
+    - {foot: right, heel_up: [18.06, 18.18, 18.32, 18.44], tilt: 20, turn: 6}
+    - {foot: left, lift: 18.50, land: 18.76, to: [0.0, 0.015], turn: 32, high: 0.03}
+    - {foot: left, lift: 19.27, land: 19.53, to: [0.0, 0.070], turn: 1, high: 0.03}
+    - {foot: right, heel_up: [19.55, 19.66, 19.74, 19.86], tilt: 20, turn: 6}
+    - {foot: right, heel_up: [19.92, 20.05, 20.18, 20.32], tilt: 20, turn: 6}
+    - {foot: left, lift: 20.62, land: 20.88, to: [0.0, -0.005], turn: 2, high: 0.03}
+    # 11 dance steps: right in front, left kicks out, left in front, right kicks out, right behind, left beside
+    - {foot: right, lift: 22.13, land: 22.42, to: [0.18, -0.205], turn: -12, high: 0.045}
+    # the kicks hang in the air, 8 cm high, toes up
+    - {foot: left, lift: 22.50, land: 23.40, to: [0.32, -0.150], turn: 0, via: [[22.72, 0.12, 0.05, 0.075, 4, -1], [22.88, 0.22, 0.135, 0.08, -14, -3], [23.05, 0.27, 0.115, 0.085, -12, -3]]}
+    - {foot: right, lift: 23.48, land: 24.38, to: [0.10, -0.200], turn: -8, via: [[23.70, 0.27, -0.265, 0.10, 0, -4], [23.89, 0.33, -0.315, 0.05, -16, -3], [24.10, 0.23, -0.280, 0.06, 6, -5]]}
+    - {foot: left, lift: 24.52, land: 24.86, to: [0.05, -0.020], turn: 2, high: 0.045}
+    # 13 sky and earth: heel to the side of the level hand
+    - {foot: right, lift: 25.84, land: 26.18, to: [0.11, -0.375], turn: -7, high: 0.05, touch: heel}
+    - {foot: right, lift: 26.32, land: 26.64, to: [0.03, -0.180], turn: -6, high: 0.03}
+    - {foot: left, lift: 26.76, land: 27.07, to: [0.12, 0.155], turn: -3, high: 0.05, touch: heel}
+    - {foot: left, lift: 27.12, land: 27.37, to: [0.03, 0.045], turn: 2, high: 0.025}
+    - {foot: left, lift: 27.66, land: 27.90, to: [0.02, -0.040], turn: 1, high: 0.03}
+    # 15 dance steps as 11, wider
+    - {foot: right, lift: 29.58, land: 29.90, to: [0.20, -0.255], turn: -12, high: 0.05}
+    - {foot: left, lift: 30.00, land: 30.86, to: [0.34, -0.185], turn: 2, via: [[30.21, 0.13, 0.005, 0.075, 4, -1], [30.38, 0.23, 0.09, 0.085, -14, -3], [30.54, 0.28, 0.07, 0.085, -12, -3]]}
+    - {foot: right, lift: 30.97, land: 31.31, to: [0.36, -0.440], turn: -2, high: 0.09, touch: heel}
+    - {foot: right, lift: 31.46, land: 31.84, to: [0.14, -0.325], turn: -8, high: 0.04}
+    - {foot: left, lift: 32.00, land: 32.36, to: [0.09, -0.165], turn: 2, high: 0.045}
+    # 16 sky and earth
+    - {foot: right, lift: 33.34, land: 33.68, to: [0.17, -0.515], turn: -8, high: 0.05, touch: heel}
+    - {foot: right, lift: 33.84, land: 34.16, to: [0.07, -0.315], turn: -7, high: 0.03}
+    - {foot: left, lift: 34.26, land: 34.58, to: [0.15, 0.020], turn: 0, high: 0.05, touch: heel}
+    - {foot: left, lift: 34.88, land: 35.20, to: [0.06, -0.160], turn: -3, high: 0.03}
+    # 17 two steps to the right
+    - {foot: right, lift: 37.10, land: 37.44, to: [0.07, -0.580], turn: -12, high: 0.045}
+    - {foot: left, lift: 37.56, land: 37.88, to: [0.07, -0.455], turn: -10, high: 0.035}
+    - {foot: right, lift: 38.00, land: 38.36, to: [0.07, -0.875], turn: -8, high: 0.045}
+    - {foot: left, lift: 38.46, land: 38.79, to: [0.07, -0.740], turn: -5, high: 0.035}
+    # 19 two steps to the left
+    - {foot: left, lift: 40.84, land: 41.16, to: [0.07, -0.455], turn: 14, high: 0.045}
+    - {foot: right, lift: 41.27, land: 41.59, to: [0.07, -0.575], turn: 4, high: 0.035}
+    - {foot: left, lift: 41.72, land: 42.05, to: [0.07, -0.165], turn: 5, high: 0.045}
+    - {foot: right, lift: 42.18, land: 42.51, to: [0.07, -0.300], turn: -2, high: 0.035}
+    # 20 to the right
+    - {foot: right, lift: 44.54, land: 44.88, to: [0.07, -0.575], turn: -13, high: 0.045}
+    - {foot: left, lift: 45.00, land: 45.34, to: [0.07, -0.455], turn: -8, high: 0.035}
+    - {foot: right, lift: 45.48, land: 45.84, to: [0.07, -0.875], turn: -5, high: 0.045}
+    - {foot: left, lift: 45.96, land: 46.29, to: [0.07, -0.740], turn: -4, high: 0.035}
+    # 20 to the left
+    - {foot: left, lift: 48.34, land: 48.68, to: [0.07, -0.455], turn: 14, high: 0.045}
+    - {foot: right, lift: 48.79, land: 49.11, to: [0.07, -0.575], turn: 6, high: 0.035}
+    - {foot: left, lift: 49.23, land: 49.55, to: [0.07, -0.175], turn: 6, high: 0.045}
+    - {foot: right, lift: 49.67, land: 50.01, to: [0.07, -0.315], turn: -1, high: 0.035}
+    # 21 walk to the front
+    - {foot: left, lift: 50.33, land: 50.58, to: [0.12, -0.145], turn: 16, high: 0.035}
+    - {foot: right, lift: 50.69, land: 51.02, to: [0.34, -0.135], turn: 6, via: [[50.855, 0.20, -0.262, 0.055, 6, 2]]}
+    - {foot: left, lift: 51.09, land: 51.47, to: [0.50, 0.115], turn: 5, via: [[51.28, 0.32, 0.000, 0.055, 6, 8]]}
+    - {foot: right, lift: 51.57, land: 51.92, to: [0.74, -0.125], turn: -12, high: 0.05}
+    - {foot: left, lift: 52.08, land: 52.40, to: [0.73, 0.115], turn: 4, high: 0.045}
+    # 23 left knee up, 24 right knee up, the end
+    - {foot: left, lift: 53.66, land: 54.27, to: [0.73, 0.115], turn: 5, via: [[53.80, 0.77, 0.05, 0.14, 18, -10], [53.94, 0.84, -0.01, 0.255, 26, -30], [54.09, 0.79, 0.045, 0.14, 14, -8]]}
+    - {foot: right, lift: 55.38, land: 56.15, to: [0.73, -0.055], turn: -3, via: [[55.53, 0.79, -0.030, 0.15, 15, 22], [55.70, 0.88, 0.080, 0.27, 24, 50], [55.88, 0.85, 0.035, 0.17, 14, 34], [56.02, 0.77, -0.045, 0.06, 6, 8]]}

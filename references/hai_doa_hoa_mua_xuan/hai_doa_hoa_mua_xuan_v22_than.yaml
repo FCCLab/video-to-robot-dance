@@ -1,0 +1,91 @@
+# Whole body of "Hai doa hoa mua xuan" for the G1, read from the dancer (camera motion removed, true centimetres x 0.84).
+# Base: huongly_g1_v20. Replaces its hips, legs and waist; the arms are planned in hai_doa_hoa_mua_xuan_v22_tay.yaml. Apply with whole_body.py (legs by IK, feet fixed).
+#
+# time s: [side, drop, pelvis_roll, pelvis_yaw, waist_yaw, waist_roll, waist_pitch]
+#   side         m    pelvis from the middle of the feet, + = the robot's LEFT (right in the picture)
+#   drop         m    pelvis below 0.765; 0 = tallest (the knees still bend about 28-30 deg there)
+#   pelvis_roll  deg  + = LEFT hip higher (the hip that is pushed out is the higher one)
+#   pelvis_yaw   deg  + = turns to its left
+#   waist_yaw    deg  joint 19, + = chest turns to its left
+#   waist_roll   deg  joint 20, + = chest leans to its RIGHT, - = to its LEFT (added to pelvis_roll)
+#   waist_pitch  deg  joint 21, + = bends forward / looks down, - = chin up
+# Signs checked by rendering: hình đã dựng. Between the keys: PCHIP (stands still between two equal keys), then a blur of 0.035 s.
+# Every key time is a turning point of HER hip or height, so do not move them to an even beat pattern.
+blur: 0.035
+back: 0.0025     # m the pelvis moves BACK per degree of waist_pitch: whoever bows moves the hips back, so the weight stays over the soles
+keys:
+  1.60: [+0.012, 0.000, +1.0, +0, +0, -1.0, +1]  # waiting: tall, weight nearly even; no metronome any more
+  2.00: [+0.022, 0.004, +2.0, -2, -6, -2.0, +1]  # arms still hang (she starts at 2.03); weight already on the left leg, chest begins to turn to the branch
+  2.30: [+0.026, 0.000, +2.0, -8, -22, -0.5, -3]  # beat 2.32, first reach: tallest point, chest and visor look at the branch, hip stays away from it = one long line from left hip to right hand
+  2.61: [-0.044, 0.032, -4.0, -7, -17, -6.0, +3]  # hip shoots to its right under the rising left hand (starts 0.1 s before the hand), knees bend, chest goes the other way; still looks down at the flower
+  2.78: [-0.030, 0.012, -2.5, -5, -11, -3.5, +1]  # rises while the left hand is at the top; visor comes back to the audience: she shows the flower
+  3.08: [+0.042, 0.030, +4.0, -6, -13, +1.0, -1]  # second reach: hip left, chest right, knees bend again
+  3.31: [+0.012, 0.014, +1.0, -5, -10, -0.5, +0]  # passes the middle
+  3.54: [-0.024, 0.014, -3.0, -4, -10, -3.0, +1]  # beat 3.56, second pull of the left hand: hip right, face to the audience
+  3.74: [+0.010, 0.032, +1.0, -2, -4, -1.0, +5]  # the breath: both hands gathered at the chest, body sinks, visor looks down at them
+  3.93: [+0.034, 0.024, +2.5, +0, +0, +1.0, +1]  # beat 3.97, opens to the cheeks: looks up again, hip left
+  4.06: [+0.020, 0.012, +1.0, +0, +0, -1.0, -1]  # rises a little with the open palms
+  4.46: [-0.036, 0.028, -4.0, +0, -4, -4.0, +0]  # shy pose: hip right, chest left, face a few degrees to its right (her head turns and tilts that way); starts the slow sink
+  4.62: [-0.026, 0.038, -3.0, +0, -3, -3.0, +1]  # lowest point of the slow sink, together with the sinking hands
+  5.12: [+0.034, 0.026, +2.5, +0, +0, +2.5, +0]  # changes slowly to the other side while the hands open at the waist
+  5.36: [+0.034, 0.016, +2.0, +0, +0, +2.0, +3]  # hands fall; begins to look down
+  5.60: [-0.020, 0.002, -1.0, +2, +6, +0.0, +6]  # beat 5.62: springs UP on the beat, looks down at the right hand before the heart
+  5.81: [-0.052, 0.026, -4.0, +5, +13, +0.0, +5]  # hold A: hip right, chest turned to its LEFT (v20 has nothing here), shy look down at the left hand
+  6.02: [-0.040, 0.004, -3.0, +5, +13, +0.0, +2]  # beat 6.04: up on the beat inside the hold, eyes to the audience
+  6.20: [-0.012, 0.026, +1.0, +0, +0, -1.0, +2]  # dips while the hands change
+  6.43: [+0.018, 0.000, +4.5, -5, -13, +0.5, -1]  # beat 6.45, hold B: turns to its right, the chest tilts so that the LEFT shoulder rises to the chin
+  6.62: [+0.022, 0.028, +4.0, -7, -15, +2.0, +1]  # dip between the beats, left shoulder stays high
+  6.84: [+0.020, 0.003, +4.0, -7, -15, +2.0, +1]  # beat 6.87, hold C: up on the beat, looks over the left shoulder (v20 turns 42 deg = face lost; 22 is enough)
+  7.02: [-0.004, 0.030, +0.0, -4, -6, -1.0, +5]  # gathers the flowers: dips, looks down
+  7.20: [-0.010, 0.000, -1.0, +0, +0, -1.0, +1]  # beat 7.28: the flower blooms at the heart (wrists crossed, palms to the audience), up
+  7.50: [-0.050, 0.044, -5.0, +0, -5, -5.5, -2]  # spreads the hands low beside the waist like a curtsy: the deepest knee bend and the strongest S of the dance
+  7.78: [-0.048, 0.044, -5.0, +0, -5, -5.5, -2]  # stays there for 0.3 s: this stillness is the accent
+  8.09: [+0.016, 0.000, +1.5, +0, +0, -0.5, -2]  # beat 8.10: springs up together with the finger
+  8.32: [+0.042, 0.022, +3.0, +0, -3, +2.5, +0]  # hip left, dip
+  8.51: [+0.046, 0.002, +3.0, +0, -3, +3.5, -1]  # beat 8.52: up, other finger; hip stays left
+  8.71: [+0.026, 0.024, +1.0, +0, +0, +2.0, +0]  # dip, both hands lie flat under the chin
+  8.93: [-0.030, 0.000, -2.5, +0, +0, -1.5, -1]  # beat 8.93: up, the fingers rise to the cheeks
+  9.16: [-0.054, 0.028, -4.0, +0, -6, -6.0, +1]  # words from the mouth: hip right, chest left, soft dip (lean 10, not 18 as in v20)
+  9.35: [-0.050, 0.012, -4.0, +0, -6, -5.5, -1]  # half up on the beat, still the same side
+  9.52: [-0.030, 0.022, -1.5, +0, -2, -3.5, +0]  # small dip before the big beat
+  9.73: [+0.012, 0.000, +2.0, +0, +0, -1.0, -2]  # beat 9.76, the loudest: top, chin up
+  9.95: [+0.046, 0.016, +4.5, +0, +0, +2.5, -4]  # frames her face: hip left, chest right, chin up (visor lifted)
+  10.40: [+0.048, 0.018, +4.5, +0, +0, +3.5, -4]  # long proud hold: the hips STAY, only the hands play (fold, spring open)
+  10.95: [+0.048, 0.030, +4.5, +0, +0, +5.0, -4]  # same hold, sinking slowly, leaning a little more
+  11.27: [+0.018, 0.040, +1.0, +0, +0, +2.5, -2]  # lowest: the weight starts to travel to the other leg
+  11.60: [-0.030, 0.028, -3.0, +0, -3, -2.0, -2]  # travels slowly (0.6 s), no jerk
+  11.88: [-0.050, 0.028, -4.0, +0, -4, -4.0, +0]  # arrived on the right leg
+  12.05: [-0.034, 0.022, -2.5, +0, -2, -1.5, +0]  # comes back while the right hand crosses the face
+  12.24: [+0.006, 0.004, +0.0, -1, -3, +2.0, -1]  # beat 12.25: up, hand at the left cheek; chest straight so that the smile line is readable
+  12.42: [+0.020, 0.024, +1.0, +0, -3, +1.5, +0]  # dips with the hand under the chin
+  12.66: [+0.000, 0.026, +0.0, +0, +0, -3.0, +0]  # stays low while the wrist is high at the right cheek
+  12.88: [-0.014, 0.030, -1.0, +0, +0, -2.0, +5]  # looks down while the hands come together under the chin
+  13.12: [+0.018, 0.016, +2.0, +0, +0, +0.0, +2]  # begins to grow
+  13.41: [+0.040, 0.000, +3.0, +0, +0, +2.0, -3]  # beat 13.48, the bud is up: tallest, hip left, looks up
+  13.64: [+0.010, 0.008, +0.0, +0, +0, +0.0, -3]  # hands turn over, weight passes the middle
+  13.90: [-0.024, 0.014, -3.0, +0, -3, -2.0, -3]  # beat 13.90: wrists meet, falls softly to the right hip
+  14.13: [-0.050, 0.042, -5.0, +0, -6, -5.5, -4]  # sinks into the last picture: hip right, chest left, face a little to its right, chin up
+  14.75: [-0.050, 0.042, -5.0, +0, -6, -5.5, -4]  # does not move at all until the ending begins (v20 swings on)
+  14.95: [-0.050, 0.042, -5.0, +0, -6, -5.5, -4]  # (our own ending) the last smile is held a little longer
+  16.80: [+0.000, 0.000, +0.0, +0, +0, +0.0, +0]  # (our own ending) comes up in one slow breath, no extra lean
+  17.60: [+0.000, 0.000, +0.0, +0, +0, +0.0, +0]  # stands
+
+# What moves in TIME against v20. Only for reading: whole_body.py uses keys, blur and back; these shifts are already inside the keys above and in hai_doa_hoa_mua_xuan_v22_tay.yaml.
+# shift in s: + = later than v20, - = earlier, 0 = same time but another size
+timing:                # hers = measured on the dancer, for comparison
+  - {part: right hand, what: "first lift, 5 cm above the hanging place", v20: 1.81, new: 2.02, shift: +0.21, hers: 2.02}
+  - {part: left hand, what: "first lift, 5 cm above the hanging place", v20: 1.80, new: 2.08, shift: +0.28, hers: 2.10}
+  - {part: right hand, what: "first top of the reach", v20: 2.24, new: 2.38, shift: +0.14, hers: 2.39}
+  - {part: both hands, what: "other tops of step 2 (2.68, 3.06, 3.47)", v20: "same", new: "same", shift: 0, hers: "2.68, 3.02, 3.47"}
+  - {part: right hand, what: "INSERTED breath: lowest point, hands gather and hang at the chest (v20 goes UP there, top at 3.68)", v20: none, new: 3.67, shift: 0, hers: 3.65}
+  - {part: both palms, what: "spring open on the beat in step 3: same time, but 67-125 deg instead of 16-39 deg", v20: [4.03, 4.42, 4.82], new: [4.00, 4.43, 4.83], shift: 0, hers: [4.05, 4.43, 4.83]}
+  - {part: right hand, what: "before the heart (step 4)", v20: 5.57, new: 5.52, shift: -0.05, hers: 5.53}
+  - {part: left hand, what: "at the chin, hold A", v20: 5.95, new: 5.86, shift: -0.09, hers: 5.86}
+  - {part: left hand, what: "lowest point before hold C", v20: 6.42, new: 6.35, shift: -0.07, hers: 6.36}
+  - {part: both hands, what: "low spread: same arrival (7.46) but held STILL until 7.69 (0.24 m/s like hers, v20 0.61 m/s)", v20: 7.48, new: 7.46, shift: 0, hers: 7.44}
+  - {part: both palms, what: "spring open ON the beats of step 6d, not before them; 64-84 deg instead of 23-50 deg", v20: [10.45, 10.95, 11.35], new: [10.58, 10.99, 11.42], shift: [+0.13, +0.04, +0.07], hers: [10.60, 11.00, 11.45]}
+  - {part: both hands, what: "the smile of step 7: untouched (the user's version)", v20: "11.9-12.7", new: "11.9-12.7", shift: 0, hers: "11.9-12.7"}
+  - {part: both hands, what: "top of the bud", v20: 13.48, new: 13.38, shift: -0.10, hers: 13.40}
+  - {part: pelvis side, what: "v20 swings evenly, one side per beat; new = her own turning points: one side per beat only in 2.3-4.4, about two beats per side in 5.4-9.6, held in 9.9-11.1 and 14.1-14.95", v20: "every beat", new: "see keys", shift: 0, hers: "see keys"}
+  - {part: pelvis height, what: "highest ON the beat from 5.6 to 9.8 (v20: lowest on the beat, half a beat wrong); long sinks to 4.6, 7.5-7.8, 11.3 and 14.1-14.95", v20: "low on beat", new: "high on beat", shift: +0.2, hers: "high on beat"}
+  - {part: pelvis before hands, what: "at the side changes 2.6, 6.2, 7.9, 9.0, 9.7, 13.7 the hip leaves first, the hands follow", v20: 0, new: "0.05-0.2 s first", shift: 0, hers: "0.05-0.2 s first"}

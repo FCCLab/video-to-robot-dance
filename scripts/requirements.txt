@@ -1,0 +1,12 @@
+numpy
+scipy
+opencv-contrib-python
+mujoco
+mink
+onnxruntime
+pyyaml
+imageio
+imageio-ffmpeg
+pillow
+rtmlib
+# and GMR (motion retargeting), from its checkout: pip install -e GMR   https://github.com/YanjieZe/GMR
