@@ -1,4 +1,4 @@
-# video-to-robot-dance
+# Video to Robot Dance
 
 Turn a dance video into a dance of a humanoid robot: from a phone or TikTok clip to a real **Unitree G1** (29 joints) dancing it, in time with the song.
 
