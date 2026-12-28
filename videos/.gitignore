@@ -1,0 +1,3 @@
+# Finished videos are made here and stay on this machine: only this file is in git, so that the folder exists.
+*
+!.gitignore

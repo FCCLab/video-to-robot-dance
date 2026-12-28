@@ -100,6 +100,7 @@ Dances with steps: `references/van_su_nhu_y/`, `references/gieo_que/` (`work/` =
 10. **Videos for people**: `real_demo.py` finds the start of the song in a phone video by matching it with the robot's recording and makes the four pictures. Then:
    - TikTok, moving camera with a plan by meaning: `camera_moves.py --hdr SECOND --plan ...` (example: `..._v30_khong_hoa.yaml`).
    - Facebook, still camera with three small cards: `facebook_hdr.py`. LinkedIn / YouTube, wide with all four pictures: `linkedin_hdr.py`.
+   - Write the finished videos to `../videos/`. Git ignores that folder: never push a video to GitHub.
    - Keep the phone's own HDR colours. Song and dancers belong to others: ask for permission before anything is posted.
 
 Long runs take 2-6 min per dance: start them in the background, check at once that the log exists, and do not wait blind.

@@ -9,3 +9,7 @@ scripts/robot/runs/
 *.mov
 *.MOV
 *.wav
+*.mkv
+*.webm
+*.mp3
+*.m4a
