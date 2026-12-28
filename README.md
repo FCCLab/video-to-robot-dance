@@ -5,6 +5,14 @@
   <em>Left to right: the dancer, the skeleton, the dance in simulation, the real robot. The dance is "Hái đóa hoa mùa xuân".</em>
 </p>
 
+<div align="center">
+
+**Watch the full video:** [YouTube](https://youtu.be/D7HybhgRiPk) · [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7543218408625209344/) · [TikTok](https://www.tiktok.com/@tuannv.tiktok/video/7724258439127502087) · [Facebook](https://www.facebook.com/reel/1533525938885542/)
+
+**More like this:** [Subscribe on YouTube](https://www.youtube.com/@vantuanngo6049) · [Follow on LinkedIn](https://www.linkedin.com/in/tuannv98/)
+
+</div>
+
 Turn a dance video into a dance of a humanoid robot: from a phone or TikTok clip to a real **Unitree G1** (29 joints) dancing it, in time with the song.
 
 This repository is also a **skill for Claude Code**: with it, an AI agent can do the whole job step by step. See [SKILL.md](SKILL.md).
